@@ -199,40 +199,45 @@ class KasirApp:
         self.form_area.columnconfigure(0, weight=1)
 
         self.preview_frame = tk.Frame(self.form_area)
-        self.preview_frame.grid(row=0, column=0, sticky="ew", padx=12, pady=(6, 2))
+        self.preview_frame.grid(row=0, column=0, sticky="ew", padx=10, pady=(4, 1))
         self.bg_widgets.append(self.preview_frame)
         self.preview_title = tk.Label(self.preview_frame, text="Cover / Gambar Usaha", font=("Segoe UI", 10, "bold"))
         self.preview_title.pack(anchor="w")
         self.bg_labels.append(self.preview_title)
-        self.image_canvas = tk.Canvas(self.preview_frame, width=260, height=120, highlightthickness=1)
-        self.image_canvas.pack(pady=(3, 2))
+        self.image_canvas = tk.Canvas(self.preview_frame, width=220, height=106, highlightthickness=1)
+        self.image_canvas.pack(pady=(2, 1))
         self.image_name_label = tk.Label(self.preview_frame, text=CONFIG["app_name"], font=("Segoe UI", 9, "italic"))
         self.image_name_label.pack()
         self.bg_labels.append(self.image_name_label)
 
         self.input_frame = tk.Frame(self.form_area)
-        self.input_frame.grid(row=1, column=0, sticky="ew", padx=12, pady=1)
-        self.input_frame.columnconfigure(0, minsize=118)
-        self.input_frame.columnconfigure(1, weight=1, minsize=200)
+        self.input_frame.grid(row=1, column=0, sticky="ew", padx=10, pady=0)
+        self.input_frame.columnconfigure(0, minsize=88)
+        self.input_frame.columnconfigure(1, weight=1, minsize=130)
+        self.input_frame.columnconfigure(2, minsize=78)
+        self.input_frame.columnconfigure(3, weight=1, minsize=130)
         self.bg_widgets.append(self.input_frame)
 
-        fields = [("Nama Pembeli", self.buyer_var, "entry"), (CONFIG["product_label"], self.product_var, "product")]
+        left_fields = [("Nama Pembeli", self.buyer_var, "entry"), (CONFIG["product_label"], self.product_var, "product")]
         if CONFIG["mode"] == "shoe":
-            fields.extend([("Ukuran", self.size_var, "size"), ("Warna", self.color_var, "color"), ("Stok Varian", self.stock_var, "entry")])
+            left_fields.extend([("Ukuran", self.size_var, "size"), ("Warna", self.color_var, "color")])
         for opt in CONFIG.get("options", []):
-            fields.append((opt["label"], self.option_vars[opt["key"]], "option"))
-        fields.extend([("Kode Produk", self.code_var, "entry"), ("Nama Produk", self.name_var, "entry"), ("Kategori", self.category_var, "entry"), ("Harga", self.price_var, "entry")])
-        if CONFIG["mode"] in ("custom", "cart"):
-            fields.append(("Stok", self.stock_var, "entry"))
-        fields.extend([("Jumlah", self.qty_var, "entry"), (CONFIG.get("discount_label", "Diskon (%)"), self.discount_var, "entry"), ("Uang Bayar", self.pay_var, "entry")])
+            left_fields.append((opt["label"], self.option_vars[opt["key"]], "option"))
 
-        for row, (text, var, kind) in enumerate(fields):
-            label = tk.Label(self.input_frame, text=text, font=("Segoe UI", 9))
-            label.grid(row=row, column=0, sticky="w", padx=4, pady=1)
+        right_fields = [("Kode", self.code_var, "entry"), ("Nama", self.name_var, "entry"), ("Kategori", self.category_var, "entry"), ("Harga", self.price_var, "entry")]
+        if CONFIG["mode"] == "shoe":
+            right_fields.insert(0, ("Stok Varian", self.stock_var, "entry"))
+        if CONFIG["mode"] in ("custom", "cart"):
+            right_fields.append(("Stok", self.stock_var, "entry"))
+        right_fields.extend([("Jumlah", self.qty_var, "entry"), (CONFIG.get("discount_label", "Diskon (%)"), self.discount_var, "entry"), ("Uang Bayar", self.pay_var, "entry")])
+
+        def add_field(row, label_column, input_column, text, var, kind):
+            label = tk.Label(self.input_frame, text=text, font=("Segoe UI", 8))
+            label.grid(row=row, column=label_column, sticky="w", padx=(3, 2), pady=1)
             self.bg_labels.append(label)
             if kind in ("product", "size", "color", "option"):
-                combo = ttk.Combobox(self.input_frame, textvariable=var, width=22, state="readonly")
-                combo.grid(row=row, column=1, sticky="ew", padx=4, pady=1)
+                combo = ttk.Combobox(self.input_frame, textvariable=var, width=15, state="readonly")
+                combo.grid(row=row, column=input_column, sticky="ew", padx=(2, 4), pady=1)
                 if kind == "product":
                     self.product_combo = combo
                     combo.bind("<<ComboboxSelected>>", self.on_product_combo_selected)
@@ -247,10 +252,15 @@ class KasirApp:
                     combo["values"] = [choice["name"] for choice in opt["choices"]]
                     combo.bind("<<ComboboxSelected>>", lambda event: self.calculate_total(False))
             else:
-                ttk.Entry(self.input_frame, textvariable=var, width=22).grid(row=row, column=1, sticky="ew", padx=4, pady=1)
+                ttk.Entry(self.input_frame, textvariable=var, width=15).grid(row=row, column=input_column, sticky="ew", padx=(2, 4), pady=1)
+
+        for row, (text, var, kind) in enumerate(left_fields):
+            add_field(row, 0, 1, text, var, kind)
+        for row, (text, var, kind) in enumerate(right_fields):
+            add_field(row, 2, 3, text, var, kind)
 
         self.button_frame = tk.Frame(self.form_area)
-        self.button_frame.grid(row=2, column=0, sticky="ew", padx=12, pady=(5, 3))
+        self.button_frame.grid(row=2, column=0, sticky="ew", padx=10, pady=(4, 2))
         self.bg_widgets.append(self.button_frame)
         columns = 4 if CONFIG["mode"] != "cart" else 3
         for i in range(columns):
@@ -270,7 +280,7 @@ class KasirApp:
             ttk.Button(self.button_frame, text="Keluar", command=self.exit_app).grid(row=0, column=3, padx=3, pady=2, sticky="ew")
 
         self.result_frame = tk.Frame(self.form_area, bd=1, relief="solid")
-        self.result_frame.grid(row=3, column=0, sticky="ew", padx=12, pady=(3, 6))
+        self.result_frame.grid(row=3, column=0, sticky="ew", padx=10, pady=(2, 4))
         self.soft_widgets.append(self.result_frame)
         self.result_title = tk.Label(self.result_frame, text=CONFIG.get("result_title", "Ringkasan Pembayaran"), font=("Segoe UI", 10, "bold"))
         self.result_title.pack(pady=(4, 1))
@@ -735,7 +745,7 @@ class KasirApp:
         self.image_canvas.delete("all")
         if os.path.exists(COVER_IMAGE):
             try:
-                width, height = 260, 120
+                width, height = 220, 106
                 image = Image.open(COVER_IMAGE).convert("RGBA")
                 ratio = image.width / image.height
                 target_ratio = width / height
@@ -757,9 +767,9 @@ class KasirApp:
             self.draw_placeholder("Cover belum tersedia")
 
     def draw_placeholder(self, note):
-        self.image_canvas.create_rectangle(8, 8, 252, 112, fill=self.colors["soft"], outline=self.colors["accent_dark"], width=2)
-        self.image_canvas.create_text(130, 42, text=CONFIG["app_name"].upper(), font=("Segoe UI", 13, "bold"), fill=self.colors["accent_dark"])
-        self.image_canvas.create_text(130, 78, text=note, font=("Segoe UI", 9, "italic"), fill=self.colors["accent_dark"])
+        self.image_canvas.create_rectangle(6, 6, 214, 100, fill=self.colors["soft"], outline=self.colors["accent_dark"], width=2)
+        self.image_canvas.create_text(110, 38, text=CONFIG["app_name"].upper(), font=("Segoe UI", 12, "bold"), fill=self.colors["accent_dark"])
+        self.image_canvas.create_text(110, 72, text=note, font=("Segoe UI", 8, "italic"), fill=self.colors["accent_dark"])
 
     def show_about(self):
         showinfo("Tentang Aplikasi", CONFIG["about"])
