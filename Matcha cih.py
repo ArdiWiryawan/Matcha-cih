@@ -5,7 +5,7 @@ from tkinter import ttk
 from tkinter.messagebox import askyesno, showerror, showinfo
 from PIL import Image, ImageTk
 
-CONFIG = {'app_name': 'Matcha cih', 'window_title': 'Matcha cih - Aplikasi Kasir Minuman Matcha', 'subtitle': 'Kasir matcha aesthetic dengan ukuran cup, level gula, es, topping, searching, dan sorting', 'badge': 'Drink Personalization', 'mode': 'custom', 'default_theme': 'matcha', 'theme_labels': {'matcha': 'Tema Matcha Soft', 'cream': 'Tema Cream Cafe', 'latte': 'Tema Latte Brown'}, 'themes': {'matcha': {'bg': '#EDF7E5', 'card': '#FFFFFF', 'accent': '#6A994E', 'accent_dark': '#386641', 'soft': '#DDEED0', 'text': '#273321', 'button': '#B7D7A8'}, 'cream': {'bg': '#FFF8EA', 'card': '#FFFFFF', 'accent': '#A3B18A', 'accent_dark': '#5E503F', 'soft': '#EFE6D1', 'text': '#2C2C2C', 'button': '#DAD7CD'}, 'latte': {'bg': '#F5EFE6', 'card': '#FFFFFF', 'accent': '#8B6F47', 'accent_dark': '#4A3B2A', 'soft': '#E7D8C9', 'text': '#2E241B', 'button': '#CBB79D'}}, 'product_frame_title': 'Daftar Menu Matcha', 'form_title': 'Form Pesanan Matcha', 'product_label': 'Pilih Minuman', 'product_name_heading': 'Nama Minuman', 'about': 'Matcha cih adalah aplikasi kasir minuman matcha aesthetic dengan personalisasi ukuran cup, level gula, level es, topping, diskon, searching, sorting, dan struk pembayaran.', 'products': [{'kode': 'M001', 'nama': 'Matcha Latte', 'kategori': 'Signature', 'harga': 18000}, {'kode': 'M002', 'nama': 'Iced Matcha Cream', 'kategori': 'Cream Series', 'harga': 22000}, {'kode': 'M003', 'nama': 'Matcha Boba Milk', 'kategori': 'Boba', 'harga': 24000}, {'kode': 'M004', 'nama': 'Matcha Strawberry', 'kategori': 'Fruit Matcha', 'harga': 25000}, {'kode': 'M005', 'nama': 'Matcha Coffee Fusion', 'kategori': 'Coffee', 'harga': 23000}, {'kode': 'M006', 'nama': 'Pure Matcha Tea', 'kategori': 'Tea', 'harga': 15000}, {'kode': 'M007', 'nama': 'Matcha Pudding Cup', 'kategori': 'Dessert Drink', 'harga': 21000}, {'kode': 'M008', 'nama': 'Houjicha Latte', 'kategori': 'Tea Latte', 'harga': 19000}, {'kode': 'M009', 'nama': 'Matcha Cheese Foam', 'kategori': 'Cheese Series', 'harga': 26000}, {'kode': 'M010', 'nama': 'Matcha Brown Sugar', 'kategori': 'Brown Sugar', 'harga': 24000}], 'options': [{'key': 'size', 'label': 'Ukuran Cup', 'required': True, 'choices': [{'name': 'Regular', 'price': 0}, {'name': 'Large', 'price': 5000}]}, {'key': 'sugar', 'label': 'Level Gula', 'required': True, 'choices': [{'name': '0%', 'price': 0}, {'name': '25%', 'price': 0}, {'name': '50%', 'price': 0}, {'name': '75%', 'price': 0}, {'name': '100%', 'price': 0}]}, {'key': 'ice', 'label': 'Level Es', 'required': True, 'choices': [{'name': 'Less Ice', 'price': 0}, {'name': 'Normal Ice', 'price': 0}, {'name': 'Extra Ice', 'price': 0}]}, {'key': 'topping', 'label': 'Topping', 'choices': [{'name': 'Tanpa Topping', 'price': 0}, {'name': 'Boba', 'price': 4000}, {'name': 'Cheese Cream', 'price': 6000}, {'name': 'Pudding', 'price': 5000}]}]}
+CONFIG = {'app_name': 'Matcha cih', 'window_title': 'Matcha cih - Aplikasi Kasir Minuman Matcha', 'subtitle': 'Kasir matcha aesthetic dengan ukuran cup, level gula, es, topping, searching, dan sorting', 'badge': 'Drink Personalization', 'mode': 'custom', 'default_theme': 'matcha', 'theme_labels': {'matcha': 'Tema Matcha Soft', 'cream': 'Tema Cream Cafe', 'latte': 'Tema Latte Brown'}, 'themes': {'matcha': {'bg': '#EDF7E5', 'card': '#FFFFFF', 'accent': '#6A994E', 'accent_dark': '#386641', 'soft': '#DDEED0', 'text': '#273321', 'button': '#B7D7A8'}, 'cream': {'bg': '#FFF8EA', 'card': '#FFFFFF', 'accent': '#A3B18A', 'accent_dark': '#5E503F', 'soft': '#EFE6D1', 'text': '#2C2C2C', 'button': '#DAD7CD'}, 'latte': {'bg': '#F5EFE6', 'card': '#FFFFFF', 'accent': '#8B6F47', 'accent_dark': '#4A3B2A', 'soft': '#E7D8C9', 'text': '#2E241B', 'button': '#CBB79D'}}, 'product_frame_title': 'Daftar Menu Matcha', 'form_title': 'Form Pesanan Matcha', 'product_label': 'Pilih Minuman', 'product_name_heading': 'Nama Minuman', 'about': 'Matcha cih adalah aplikasi kasir minuman matcha aesthetic dengan personalisasi ukuran cup, level gula, level es, topping, diskon, searching, sorting, dan struk pembayaran.', 'products': [{'kode': 'M001', 'nama': 'Matcha Latte', 'kategori': 'Signature', 'harga': 18000, 'stok': 40}, {'kode': 'M002', 'nama': 'Iced Matcha Cream', 'kategori': 'Cream Series', 'harga': 22000, 'stok': 28}, {'kode': 'M003', 'nama': 'Matcha Boba Milk', 'kategori': 'Boba', 'harga': 24000, 'stok': 32}, {'kode': 'M004', 'nama': 'Matcha Strawberry', 'kategori': 'Fruit Matcha', 'harga': 25000, 'stok': 24}, {'kode': 'M005', 'nama': 'Matcha Coffee Fusion', 'kategori': 'Coffee', 'harga': 23000, 'stok': 26}, {'kode': 'M006', 'nama': 'Pure Matcha Tea', 'kategori': 'Tea', 'harga': 15000, 'stok': 35}, {'kode': 'M007', 'nama': 'Matcha Pudding Cup', 'kategori': 'Dessert Drink', 'harga': 21000, 'stok': 22}, {'kode': 'M008', 'nama': 'Houjicha Latte', 'kategori': 'Tea Latte', 'harga': 19000, 'stok': 25}, {'kode': 'M009', 'nama': 'Matcha Cheese Foam', 'kategori': 'Cheese Series', 'harga': 26000, 'stok': 20}, {'kode': 'M010', 'nama': 'Matcha Brown Sugar', 'kategori': 'Brown Sugar', 'harga': 24000, 'stok': 27}], 'options': [{'key': 'size', 'label': 'Ukuran Cup', 'required': True, 'choices': [{'name': 'Regular', 'price': 0}, {'name': 'Large', 'price': 5000}]}, {'key': 'sugar', 'label': 'Level Gula', 'required': True, 'choices': [{'name': '0%', 'price': 0}, {'name': '25%', 'price': 0}, {'name': '50%', 'price': 0}, {'name': '75%', 'price': 0}, {'name': '100%', 'price': 0}]}, {'key': 'ice', 'label': 'Level Es', 'required': True, 'choices': [{'name': 'Less Ice', 'price': 0}, {'name': 'Normal Ice', 'price': 0}, {'name': 'Extra Ice', 'price': 0}]}, {'key': 'topping', 'label': 'Topping', 'choices': [{'name': 'Tanpa Topping', 'price': 0}, {'name': 'Boba', 'price': 4000}, {'name': 'Cheese Cream', 'price': 6000}, {'name': 'Pudding', 'price': 5000}]}], 'geometry': '1280x860+40+10'}
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 ASSET_DIR = os.path.join(BASE_DIR, "assets")
 COVER_IMAGE = os.path.join(ASSET_DIR, "cover.png")
@@ -21,7 +21,8 @@ class KasirApp:
         self.window = window
         self.window.title(CONFIG["window_title"])
         self.window.geometry(CONFIG.get("geometry", "1280x860+40+10"))
-        self.window.resizable(False, False)
+        self.window.minsize(1160, 760)
+        self.window.resizable(True, True)
 
         self.products = [self.copy_product(product) for product in CONFIG["products"]]
         self.cart = []
@@ -103,7 +104,7 @@ class KasirApp:
         algorithm_menu.add_command(label="Urutkan Nama A-Z", command=self.sort_product_name_ascending)
         algorithm_menu.add_command(label="Urutkan Harga Termurah", command=self.sort_product_price_ascending)
         algorithm_menu.add_command(label="Urutkan Harga Termahal", command=self.sort_product_price_descending)
-        if CONFIG["mode"] == "shoe":
+        if CONFIG["mode"] in ("custom", "shoe"):
             algorithm_menu.add_command(label="Urutkan Stok Terbanyak", command=self.sort_stock_descending)
         if CONFIG["mode"] == "cart":
             algorithm_menu.add_command(label="Urutkan Stok Paling Sedikit", command=self.sort_stock_ascending)
@@ -168,7 +169,7 @@ class KasirApp:
         ttk.Button(self.sort_frame, text="Nama A-Z", command=self.sort_product_name_ascending).grid(row=0, column=0, padx=4)
         ttk.Button(self.sort_frame, text="Harga Termurah", command=self.sort_product_price_ascending).grid(row=0, column=1, padx=4)
         ttk.Button(self.sort_frame, text="Harga Termahal", command=self.sort_product_price_descending).grid(row=0, column=2, padx=4)
-        if CONFIG["mode"] == "shoe":
+        if CONFIG["mode"] in ("custom", "shoe"):
             ttk.Button(self.sort_frame, text="Stok Terbanyak", command=self.sort_stock_descending).grid(row=0, column=3, padx=4)
         if CONFIG["mode"] == "cart":
             ttk.Button(self.sort_frame, text="Stok Sedikit", command=self.sort_stock_ascending).grid(row=0, column=3, padx=4)
@@ -221,7 +222,7 @@ class KasirApp:
         for opt in CONFIG.get("options", []):
             fields.append((opt["label"], self.option_vars[opt["key"]], "option"))
         fields.extend([("Kode Produk", self.code_var, "entry"), ("Nama Produk", self.name_var, "entry"), ("Kategori", self.category_var, "entry"), ("Harga", self.price_var, "entry")])
-        if CONFIG["mode"] == "cart":
+        if CONFIG["mode"] in ("custom", "cart"):
             fields.append(("Stok", self.stock_var, "entry"))
         fields.extend([("Jumlah", self.qty_var, "entry"), (CONFIG.get("discount_label", "Diskon (%)"), self.discount_var, "entry"), ("Uang Bayar", self.pay_var, "entry")])
 
@@ -473,6 +474,9 @@ class KasirApp:
                     return None
                 extra_price, detail = option_result
                 unit_price += extra_price
+                if "stok" in self.selected_product and qty > self.selected_product["stok"]:
+                    showerror("Stok Tidak Cukup", f"Stok tersedia hanya {self.selected_product['stok']}.")
+                    return None
             if CONFIG["mode"] == "shoe":
                 if not self.size_var.get() or not self.color_var.get():
                     showerror("Varian Kosong", "Pilih ukuran dan warna terlebih dahulu.")
@@ -615,6 +619,10 @@ class KasirApp:
             showerror("Uang Tidak Cukup", f"Total: {rupiah(result['total'])}\nUang bayar: {rupiah(pay)}")
             return
         qty = int(self.qty_var.get())
+        if CONFIG["mode"] == "custom" and "stok" in self.selected_product:
+            self.selected_product["stok"] -= qty
+            self.stock_var.set(str(self.product_stock(self.selected_product)))
+            self.load_products_to_tree(self.products)
         if CONFIG["mode"] == "shoe":
             self.selected_product["stok"][self.size_var.get()][self.color_var.get()] -= qty
             self.stock_var.set(str(self.variant_stock()))

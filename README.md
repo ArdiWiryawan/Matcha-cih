@@ -16,6 +16,8 @@ Matcha cih fokus pada personalisasi minuman: ukuran cup, level gula, level es, d
 - Form input kasir menggunakan Label, Entry, Button, Frame, dan Combobox.
 - Tabel data menggunakan Treeview.
 - Perhitungan subtotal, diskon, total bayar, uang bayar, dan kembalian.
+- Validasi stok produk agar transaksi tidak melebihi stok tersedia.
+- Stok produk berkurang otomatis setelah pembayaran berhasil.
 - Validasi input kosong dan angka.
 - Messagebox untuk notifikasi, error, struk pembayaran, dan konfirmasi keluar.
 - Menu bar: File, Tema, Algoritma, dan Bantuan.
