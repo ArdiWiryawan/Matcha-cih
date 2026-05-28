@@ -211,33 +211,33 @@ class KasirApp:
         self.bg_labels.append(self.image_name_label)
 
         self.input_frame = tk.Frame(self.form_area)
-        self.input_frame.grid(row=1, column=0, sticky="ew", padx=10, pady=0)
-        self.input_frame.columnconfigure(0, minsize=88)
-        self.input_frame.columnconfigure(1, weight=1, minsize=130)
-        self.input_frame.columnconfigure(2, minsize=78)
-        self.input_frame.columnconfigure(3, weight=1, minsize=130)
+        self.input_frame.grid(row=1, column=0, sticky="ew", padx=8, pady=0)
+        self.input_frame.columnconfigure(0, minsize=70)
+        self.input_frame.columnconfigure(1, weight=1, minsize=105)
+        self.input_frame.columnconfigure(2, minsize=56)
+        self.input_frame.columnconfigure(3, weight=1, minsize=105)
         self.bg_widgets.append(self.input_frame)
 
-        left_fields = [("Nama Pembeli", self.buyer_var, "entry"), (CONFIG["product_label"], self.product_var, "product")]
+        left_fields = [("Pembeli", self.buyer_var, "entry"), (CONFIG["product_label"], self.product_var, "product")]
         if CONFIG["mode"] == "shoe":
             left_fields.extend([("Ukuran", self.size_var, "size"), ("Warna", self.color_var, "color")])
         for opt in CONFIG.get("options", []):
             left_fields.append((opt["label"], self.option_vars[opt["key"]], "option"))
 
-        right_fields = [("Kode", self.code_var, "entry"), ("Nama", self.name_var, "entry"), ("Kategori", self.category_var, "entry"), ("Harga", self.price_var, "entry")]
+        right_fields = [("Kode", self.code_var, "entry"), ("Nama", self.name_var, "entry"), ("Kat.", self.category_var, "entry"), ("Harga", self.price_var, "entry")]
         if CONFIG["mode"] == "shoe":
-            right_fields.insert(0, ("Stok Varian", self.stock_var, "entry"))
+            right_fields.insert(0, ("Stok", self.stock_var, "entry"))
         if CONFIG["mode"] in ("custom", "cart"):
             right_fields.append(("Stok", self.stock_var, "entry"))
-        right_fields.extend([("Jumlah", self.qty_var, "entry"), (CONFIG.get("discount_label", "Diskon (%)"), self.discount_var, "entry"), ("Uang Bayar", self.pay_var, "entry")])
+        right_fields.extend([("Jumlah", self.qty_var, "entry"), ("Diskon", self.discount_var, "entry"), ("Bayar", self.pay_var, "entry")])
 
         def add_field(row, label_column, input_column, text, var, kind):
             label = tk.Label(self.input_frame, text=text, font=("Segoe UI", 8))
-            label.grid(row=row, column=label_column, sticky="w", padx=(3, 2), pady=1)
+            label.grid(row=row, column=label_column, sticky="w", padx=(2, 1), pady=1)
             self.bg_labels.append(label)
             if kind in ("product", "size", "color", "option"):
-                combo = ttk.Combobox(self.input_frame, textvariable=var, width=15, state="readonly")
-                combo.grid(row=row, column=input_column, sticky="ew", padx=(2, 4), pady=1)
+                combo = ttk.Combobox(self.input_frame, textvariable=var, width=10, state="readonly")
+                combo.grid(row=row, column=input_column, sticky="ew", padx=(1, 2), pady=1)
                 if kind == "product":
                     self.product_combo = combo
                     combo.bind("<<ComboboxSelected>>", self.on_product_combo_selected)
@@ -252,7 +252,7 @@ class KasirApp:
                     combo["values"] = [choice["name"] for choice in opt["choices"]]
                     combo.bind("<<ComboboxSelected>>", lambda event: self.calculate_total(False))
             else:
-                ttk.Entry(self.input_frame, textvariable=var, width=15).grid(row=row, column=input_column, sticky="ew", padx=(2, 4), pady=1)
+                ttk.Entry(self.input_frame, textvariable=var, width=10).grid(row=row, column=input_column, sticky="ew", padx=(1, 2), pady=1)
 
         for row, (text, var, kind) in enumerate(left_fields):
             add_field(row, 0, 1, text, var, kind)
